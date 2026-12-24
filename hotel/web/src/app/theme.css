@@ -1,0 +1,184 @@
+/* The key rack: claret for actions, brass for keys, cool linen behind them. */
+:root {
+  --radius: 0.75rem;
+  --background: #f1f2f2;
+  --foreground: #2a1a1c;
+  --card: #ffffff;
+  --card-foreground: #2a1a1c;
+  --popover: #ffffff;
+  --popover-foreground: #2a1a1c;
+  --primary: #7c1f32;
+  --primary-foreground: #ffffff;
+  --secondary: #ece9ea;
+  --secondary-foreground: #2a1a1c;
+  --muted: #f6f5f5;
+  --muted-foreground: #6a595c;
+  --accent: #f3e4e6;
+  --accent-foreground: #7c1f32;
+  --destructive: #a92a07;
+  --success: #2f6e4a;
+  --warning: #8f4505;
+  --info: #2f5d8a;
+  --border: #dcd8d9;
+  --input: #c9c2c4;
+  --ring: #7c1f32;
+  --brand: #7c1f32;
+  --brand-soft: #f3e4e6;
+  --chart-1: #7c1f32;
+  --chart-2: #c2923a;
+  --chart-3: #2f6e4a;
+  --chart-4: #2f5d8a;
+  --chart-5: #5f5a60;
+  --shell: #ffffff;
+  --shell-foreground: #4a3a3d;
+  --shell-active: #f3e4e6;
+  --shell-active-foreground: #7c1f32;
+  --glass: rgba(250, 249, 249, 0.72);
+  --glass-edge: rgba(42, 26, 28, 0.1);
+
+  --ready: #2f6e4a;
+  --dirty: #a65308;
+  --cleaning: #0e6f78;
+  --occupied: #2f5d8a;
+  --blocked: #5f5a60;
+  --danger: #b9300a;
+  /* Text on any of the state colours above. */
+  --on-state: #ffffff;
+  /* Fill, text on that fill, and brass as a text colour. */
+  --brass: #c2923a;
+  --brass-foreground: #2a1a1c;
+  --brass-text: #8a6416;
+  --brass-soft: #f5ecd9;
+}
+
+.dark {
+  --background: #24191b;
+  --foreground: #f6eeee;
+  --card: #302326;
+  --card-foreground: #f6eeee;
+  --popover: #302326;
+  --popover-foreground: #f6eeee;
+  --primary: #ec969e;
+  --primary-foreground: #35101a;
+  --secondary: #443438;
+  --secondary-foreground: #f6eeee;
+  --muted: #3b2c30;
+  --muted-foreground: #bfabae;
+  --accent: #4a2a31;
+  --accent-foreground: #f3b9be;
+  --destructive: #ff8a65;
+  --success: #7cc79a;
+  --warning: #f0a04b;
+  --info: #8fb8e0;
+  --border: #4b393d;
+  --input: #64505a;
+  --ring: #ec969e;
+  --brand: #ec969e;
+  --brand-soft: #4a2a31;
+  --chart-1: #ec969e;
+  --chart-2: #e0b45c;
+  --chart-3: #7cc79a;
+  --chart-4: #8fb8e0;
+  --chart-5: #aaa2a6;
+  --shell: #2a1d20;
+  --shell-foreground: #d3c2c5;
+  --shell-active: #4a2a31;
+  --shell-active-foreground: #f3b9be;
+  --glass: rgba(42, 29, 32, 0.74);
+  --glass-edge: rgba(246, 238, 238, 0.12);
+
+  --ready: #7cc79a;
+  --dirty: #f0a04b;
+  --cleaning: #6cc7cf;
+  --occupied: #8fb8e0;
+  --blocked: #aaa2a6;
+  --danger: #ff8a65;
+  --on-state: #24191b;
+  --brass: #e0b45c;
+  --brass-text: #e0b45c;
+  --brass-soft: #463723;
+}
+
+@theme inline {
+  --color-ready: var(--ready);
+  --color-dirty: var(--dirty);
+  --color-cleaning: var(--cleaning);
+  --color-occupied: var(--occupied);
+  --color-blocked: var(--blocked);
+  --color-danger: var(--danger);
+  --color-on-state: var(--on-state);
+  --color-brass: var(--brass);
+  --color-brass-foreground: var(--brass-foreground);
+  --color-brass-text: var(--brass-text);
+  --color-brass-soft: var(--brass-soft);
+}
+
+/* The slab serif is for words and room numbers. Figures that line up use the text face. */
+.font-display.tabular-nums { font-family: var(--font-body); letter-spacing: -0.02em; }
+
+@layer components {
+  .brass {
+    color: var(--brass-foreground);
+    background: linear-gradient(168deg, color-mix(in oklab, var(--brass), white 34%), var(--brass) 46%, color-mix(in oklab, var(--brass), black 12%));
+  }
+
+  /* One room as a key tag. `em` sizes everything, so a size is only a font-size. */
+  .room-tag {
+    position: relative; display: inline-flex; flex-direction: column; justify-content: flex-end; flex-shrink: 0;
+    width: 4.25em; height: 5em; font-size: 1rem; vertical-align: top; isolation: isolate;
+  }
+  .room-tag[data-size="sm"] { font-size: 0.75rem; }
+  .room-tag[data-size="lg"] { font-size: 1.9rem; }
+  .room-tag-face, .room-tag-slot { position: absolute; inset: 0; border-radius: 1.35em 1.35em 0.45em 0.45em; }
+  .room-tag-face {
+    -webkit-mask: radial-gradient(circle at 50% 0.82em, transparent 0.32em, #000 0.36em);
+    mask: radial-gradient(circle at 50% 0.82em, transparent 0.32em, #000 0.36em);
+    box-shadow: inset 0 0 0 1px rgb(42 26 28 / 0.18), inset 0 0.08em 0 rgb(255 255 255 / 0.45);
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 320ms;
+  }
+  .room-tag[data-out] .room-tag-face { opacity: 0; transform: translateY(-28%) rotate(-4deg); }
+  .room-tag-slot { border: 1.5px dashed color-mix(in oklab, var(--muted-foreground), transparent 50%); opacity: 0; transition: opacity 320ms; }
+  .room-tag[data-out] .room-tag-slot { opacity: 1; }
+  /* The empty hook. */
+  .room-tag-slot::after {
+    content: ""; position: absolute; top: 0.34em; left: 50%; width: 0.62em; height: 0.8em; margin-left: -0.31em;
+    border: 0.13em solid var(--brass-text); border-top-color: transparent; border-left-color: transparent; border-radius: 0 0 0.4em 0.4em;
+  }
+  .room-tag-number {
+    position: relative; padding: 0 0.2em; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 1.6em; line-height: 1;
+    color: var(--brass-foreground); text-shadow: 0 1px 0 rgb(255 255 255 / 0.4); transition: color 320ms; white-space: nowrap;
+  }
+  .room-tag-number[data-long] { font-size: 1.02em; }
+  .room-tag[data-out] .room-tag-number { color: var(--foreground); text-shadow: none; }
+  .room-tag-band {
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 0.2em; height: 1.72em; margin-top: 0.42em;
+    border-radius: 0 0 0.45em 0.45em; font-size: max(0.72em, 0.625rem); font-weight: 600; line-height: 1; color: var(--on-state); transition: background-color 240ms;
+  }
+  .room-tag-band svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+  .room-tag[data-size="sm"] .room-tag-band { height: 1.5em; margin-top: 0.3em; }
+  .room-tag[data-size="lg"] .room-tag-band { font-size: 0.42em; }
+}
+
+/* A tag settling on its hook. Plays once. */
+@keyframes tag-swing {
+  0% { transform: rotate(9deg); }
+  35% { transform: rotate(-5deg); }
+  65% { transform: rotate(2.5deg); }
+  100% { transform: rotate(0); }
+}
+.tag-swing { transform-origin: 50% 12%; animation: tag-swing 900ms cubic-bezier(0.3, 0.6, 0.3, 1) backwards; }
+
+@keyframes key-hang { from { opacity: 0; transform: translateY(-6px); } }
+.key-hang { animation: key-hang 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+@keyframes bar-rise { from { transform: scaleY(0); } }
+.bar-rise { transform-origin: bottom; animation: bar-rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+/* The next card or bar arriving after a tap, with a small spring. */
+@keyframes spring-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+.spring-in { animation: spring-in 380ms cubic-bezier(0.25, 1.35, 0.4, 1) backwards; }
+
+/* The reception wall after dark, lit by one lamp. Same in light and dark mode. */
+.night-wall {
+  background: radial-gradient(120% 90% at 78% -10%, #8d3a41 0%, #5c1a29 38%, #32131b 78%, #24191b 100%);
+}

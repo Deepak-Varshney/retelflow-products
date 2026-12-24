@@ -1,0 +1,138 @@
+/*
+  Clear Ward. Petrol blue on cool linen white.
+  Red is kept for an allergy, a critical result, an overdue dose or a destructive action.
+*/
+:root {
+  --radius: 0.75rem;
+  --background: #f2f6f8;
+  --foreground: #12303d;
+  --card: #ffffff;
+  --card-foreground: #12303d;
+  --popover: #ffffff;
+  --popover-foreground: #12303d;
+  --primary: #0f5e78;
+  --primary-foreground: #ffffff;
+  --secondary: #e2eff4;
+  --secondary-foreground: #12303d;
+  --muted: #e9f0f3;
+  --muted-foreground: #4a6572;
+  --accent: #e2eff4;
+  --accent-foreground: #0f5e78;
+  --destructive: #b42318;
+  --success: #1b6b45;
+  --warning: #8a5200;
+  --info: #2a5a94;
+  --border: #d0dee5;
+  --input: #a9c0cb;
+  --ring: #0f5e78;
+  --brand: #0f5e78;
+  --brand-soft: #e2eff4;
+  --chart-1: #0f5e78;
+  --chart-2: #c07a1a;
+  --chart-3: #2f8a5f;
+  --chart-4: #6f8c9a;
+  --chart-5: #6cb6cf;
+  --shell: #ffffff;
+  --shell-foreground: #355461;
+  --shell-active: #e2eff4;
+  --shell-active-foreground: #0f5e78;
+  --glass: rgba(242, 246, 248, 0.72);
+  --glass-edge: rgba(18, 48, 61, 0.1);
+
+  --raised: #e2eff4;
+  --on-danger: #ffffff;
+  --danger-soft: #fdecea;
+  --warning-soft: #fff3dc;
+  --success-soft: #e4f4eb;
+  /* The strap: petrol in both themes. */
+  --strap: #0f5e78;
+  --strap-deep: #0b4a60;
+  --on-strap: #ffffff;
+  --on-strap-muted: #c4e0ea;
+  /* Where a pinned patient band stops, under the top bar. */
+  --pin: 3.5rem;
+}
+
+.dark {
+  --background: #0e1f28;
+  --foreground: #e6f0f4;
+  --card: #152b36;
+  --card-foreground: #e6f0f4;
+  --popover: #18313d;
+  --popover-foreground: #e6f0f4;
+  --primary: #6cc3df;
+  --primary-foreground: #06222d;
+  --secondary: #1e3a48;
+  --secondary-foreground: #e6f0f4;
+  --muted: #1b3440;
+  --muted-foreground: #9db5c0;
+  --accent: #1e3a48;
+  --accent-foreground: #a9dcee;
+  --destructive: #ff9a8c;
+  --success: #7ad3a6;
+  --warning: #f3b95f;
+  --info: #97bff0;
+  --border: #2f4f5f;
+  --input: #46697a;
+  --ring: #6cc3df;
+  --brand: #6cc3df;
+  --brand-soft: #1e3a48;
+  --chart-1: #6cc3df;
+  --chart-2: #f3b95f;
+  --chart-3: #7ad3a6;
+  --chart-4: #8aa5b2;
+  --chart-5: #3b8fab;
+  --shell: #112630;
+  --shell-foreground: #b3c8d1;
+  --shell-active: #1e3a48;
+  --shell-active-foreground: #a9dcee;
+  --glass: rgba(14, 31, 40, 0.72);
+  --glass-edge: rgba(230, 240, 244, 0.12);
+
+  --raised: #1e3a48;
+  --on-danger: #3a0d08;
+  --danger-soft: #3d2226;
+  --warning-soft: #3a2e1a;
+  --success-soft: #17382d;
+  --strap: #134f65;
+  --strap-deep: #0f3f51;
+}
+
+@theme inline {
+  --color-raised: var(--raised);
+  --color-on-danger: var(--on-danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-success-soft: var(--success-soft);
+  --color-strap: var(--strap);
+  --color-strap-deep: var(--strap-deep);
+  --color-on-strap: var(--on-strap);
+  --color-on-strap-muted: var(--on-strap-muted);
+}
+
+@media (min-width: 1024px) {
+  :root { --pin: 4rem; }
+}
+
+/* A screen for one patient takes the whole phone: its own back button and action bar replace the shell's. */
+@media (max-width: 1023px) {
+  :root:has([data-focus-screen]) { --pin: 0rem; }
+  :root:has([data-focus-screen]) :is(header, nav).glass { display: none; }
+}
+
+/* The wristband slides in and its clasp snaps shut, once. */
+@keyframes band-in { from { opacity: 0; transform: translateX(-1.5rem); } }
+@keyframes band-snap { from { transform: scale(2); opacity: 0; } }
+.band-in { animation: band-in 300ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.band-in .band-stud { animation: band-snap 160ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+/* A strap of punched holes, used on the sign-in and token pages. */
+.strap-holes {
+  background-image: radial-gradient(circle at center, var(--background) 0.3rem, transparent 0.34rem);
+  background-size: 1.75rem 100%;
+  background-position: left center;
+}
+
+/* A row the person just changed. */
+@keyframes row-in { from { opacity: 0; transform: translateY(6px); } }
+.row-in { animation: row-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }

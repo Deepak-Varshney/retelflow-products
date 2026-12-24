@@ -1,0 +1,123 @@
+/* Exercise book: ink on ruled paper, one red margin line, a highlighter for "now". */
+:root {
+  --radius: 0.7rem;
+  --background: #f1f5fb;
+  --foreground: #14213d;
+  --card: #ffffff;
+  --card-foreground: #14213d;
+  --popover: #ffffff;
+  --popover-foreground: #14213d;
+  --primary: #2152c4;
+  --primary-foreground: #ffffff;
+  --secondary: #e4ebf7;
+  --secondary-foreground: #1c2c50;
+  --muted: #e9eff8;
+  --muted-foreground: #53607c;
+  --accent: #e0e9fb;
+  --accent-foreground: #1b459f;
+  --destructive: #bf2f3b;
+  --success: #1b7548;
+  --warning: #8f5400;
+  --info: #20648f;
+  --border: #d3ddec;
+  --input: #bac8de;
+  --ring: #2152c4;
+  --brand: #2152c4;
+  --brand-soft: #e0e9fb;
+  --rule: #c9d8ee;
+  --margin: #d8434e;
+  --marker: #ffd24a;
+  --marker-foreground: #3d2c00;
+  --jacket: #173a8c;
+  --jacket-foreground: #f3f7ff;
+  --chart-1: #2152c4;
+  --chart-2: #c98a06;
+  --chart-3: #1b7548;
+  --chart-4: #6f82a6;
+  --chart-5: #bf2f3b;
+  --shell: #fafcff;
+  --shell-foreground: #41506f;
+  --shell-active: #dfe9fc;
+  --shell-active-foreground: #1b459f;
+  --glass: rgba(246, 250, 255, 0.7);
+  --glass-edge: rgba(33, 82, 196, 0.14);
+}
+
+.dark {
+  --background: #121c31;
+  --foreground: #e8eef9;
+  --card: #1a2740;
+  --card-foreground: #e8eef9;
+  --popover: #1f2e4b;
+  --popover-foreground: #e8eef9;
+  --primary: #8db4ff;
+  --primary-foreground: #0e1a33;
+  --secondary: #273957;
+  --secondary-foreground: #e8eef9;
+  --muted: #22314d;
+  --muted-foreground: #a3b2cc;
+  --accent: #29406b;
+  --accent-foreground: #cfe0ff;
+  --destructive: #ff8b91;
+  --success: #6fd3a0;
+  --warning: #f5b94d;
+  --info: #7cc3ee;
+  --border: #2e3f5e;
+  --input: #43577c;
+  --ring: #8db4ff;
+  --brand: #8db4ff;
+  --brand-soft: #263b63;
+  --rule: #273752;
+  --margin: #ff7c84;
+  --marker: #ffd866;
+  --marker-foreground: #2e2200;
+  --jacket: #1c3163;
+  --jacket-foreground: #e8eef9;
+  --chart-1: #8db4ff;
+  --chart-2: #ffd866;
+  --chart-3: #6fd3a0;
+  --chart-4: #8fa2c4;
+  --chart-5: #ff8b91;
+  --shell: #15213a;
+  --shell-foreground: #b3c1da;
+  --shell-active: #263b63;
+  --shell-active-foreground: #d5e4ff;
+  --glass: rgba(24, 37, 63, 0.7);
+  --glass-edge: rgba(141, 180, 255, 0.18);
+}
+
+@theme inline {
+  --color-rule: var(--rule);
+  --color-margin: var(--margin);
+  --color-marker: var(--marker);
+  --color-marker-foreground: var(--marker-foreground);
+  --color-jacket: var(--jacket);
+  --color-jacket-foreground: var(--jacket-foreground);
+}
+
+@theme {
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+/* The tick a teacher draws in the margin. The path needs pathLength="1". */
+@keyframes ink { from { stroke-dashoffset: 1; } }
+.ink-draw { stroke-dasharray: 1; animation: ink 400ms cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+
+@keyframes pop { from { opacity: 0.4; transform: scale(0.8); } }
+.pop { animation: pop 200ms var(--ease-spring) backwards; }
+
+@keyframes step-in { from { opacity: 0; transform: translateX(var(--from, 1.25rem)); } }
+.step-in { animation: step-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+@keyframes nudge { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.nudge { animation: nudge 160ms linear; }
+
+/*
+ * A screen with one job marks itself `data-task`. The phone dock slides away so the
+ * job's own bar takes the thumb's place, and returns when the person leaves.
+ */
+@media (max-width: 1023px) {
+  nav[aria-label="Main"].fixed { transition: translate 260ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 260ms; }
+  body:has([data-task]) nav[aria-label="Main"].fixed { translate: 0 calc(100% + 3rem); visibility: hidden; }
+}
+body:has([data-task]) main { padding-bottom: 0; }
